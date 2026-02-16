@@ -8,7 +8,9 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Tag(name = "Sucursales", description = "Operaciones CRUD para sucursales")
 @RestController
@@ -21,12 +23,13 @@ public class SucursalController {
         this.sucursalService = sucursalService;
     }
 
-    @Operation(summary = "Listar todas las sucursales")
-    @GetMapping
+    @Operation(summary = "Listar todas las sucursales activas")
+    @GetMapping("/activas")
     public List<SucursalDTO> listarActivas() {
         return sucursalService.listarActivas();
     }
 
+    @Operation(summary = "Listar todas las sucursales")
     @GetMapping("/todas")
     public List<SucursalDTO> listarTodas() {
         return sucursalService.listarTodas();
@@ -48,8 +51,13 @@ public class SucursalController {
 
     @Operation(summary = "Eliminar una sucursal")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> eliminar(@PathVariable Long id) {
         sucursalService.eliminar(id);
-        return ResponseEntity.noContent().build();
+
+        Map<String, String> response = new HashMap<>();
+        response.put("mensaje", "Sucursal eliminada correctamente");
+        response.put("id", id.toString());
+
+        return ResponseEntity.ok(response);
     }
 }

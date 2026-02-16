@@ -9,7 +9,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Tag(name = "Productos", description = "Operaciones CRUD para productos")
 @RestController
@@ -51,8 +53,13 @@ public class ProductoController {
 
     @Operation(summary = "Eliminar un producto")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> eliminar(@PathVariable Long id) {
         productoService.eliminar(id);
-        return ResponseEntity.noContent().build();
+
+        Map<String, String> response = new HashMap<>();
+        response.put("mensaje", "Sucursal eliminada correctamente");
+        response.put("id", id.toString());
+
+        return ResponseEntity.ok(response);
     }
 }
